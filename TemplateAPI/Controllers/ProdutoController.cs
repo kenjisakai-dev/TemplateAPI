@@ -34,6 +34,7 @@ public class ProdutoController(IProdutoService produtoService) : ControllerBase
     }
 
     [HttpGet(Name = "ObterProdutos")]
+    [ProducesResponseType(typeof(IEnumerable<ProdutoResponse>), StatusCodes.Status200OK)]
     public async Task<IEnumerable<ProdutoResponse>> ObterProdutos(CancellationToken cancellationToken)
     {
         return await _produtoService.ObterProdutos(cancellationToken);
