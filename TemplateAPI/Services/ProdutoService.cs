@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using TemplateContext.Context;
 using TemplateDomain.Interface;
 using TemplateDomain.Mapper;
@@ -13,12 +12,23 @@ public class ProdutoService(ILogger<ProdutoService> logger, TemplateDbContext db
     private readonly ILogger<ProdutoService> _logger = logger;
     private readonly TemplateDbContext _db = db;
 
-    public async Task CriarProduto([FromBody] ProdutoRequest request, CancellationToken cancellationToken)
+    public async Task<ProdutoResponse> CriarProduto(ProdutoRequest request, CancellationToken cancellationToken)
     {
-        await _db.Produtos.AddAsync(request.ToEntity(), cancellationToken);
+        var produto = request.ToEntity();
+        await _db.Produtos.AddAsync(produto, cancellationToken);
         await _db.SaveChangesAsync(cancellationToken);
 
         _logger.LogInformation("Produto criado: {Nome}", request.Nome);
+        return produto.ToResponse();
+    }
+
+    public async Task<ProdutoResponse?> ObterProdutoPorId(int id, CancellationToken cancellationToken)
+    {
+        var produto = await _db.Produtos
+            .AsNoTracking()
+            .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
+
+        return produto?.ToResponse();
     }
 
     public async Task<IEnumerable<ProdutoResponse>> ObterProdutos(CancellationToken cancellationToken)

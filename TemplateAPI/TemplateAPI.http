@@ -1,4 +1,4 @@
-@TemplateAPI_HostAddress = https://localhost:7171
+@TemplateAPI_HostAddress = https://localhost:32769
 
 ### Criar Produto
 
@@ -8,9 +8,14 @@ Accept: application/json
 
 {
   "nome": "Caneta",
-  "valor": 2.50,
-  "quantidade": 100
+  "valor": 1.50,
+  "quantidade": 320
 }
+
+### Obter Produto por ID (substitua pelo ID existente)
+
+GET {{TemplateAPI_HostAddress}}/Produto/1
+Accept: application/json
 
 ### Listar Produtos
 
