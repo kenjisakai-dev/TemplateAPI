@@ -1,0 +1,18 @@
+@TemplateAPI_HostAddress = https://localhost:7171
+
+### Criar Produto
+
+POST {{TemplateAPI_HostAddress}}/Produto
+Content-Type: application/json
+Accept: application/json
+
+{
+  "nome": "Caneta",
+  "valor": 2.50,
+  "quantidade": 100
+}
+
+### Listar Produtos
+
+GET {{TemplateAPI_HostAddress}}/Produto
+Accept: application/json

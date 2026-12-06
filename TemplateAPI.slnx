@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TemplateAPI/TemplateAPI.csproj" />
+  <Project Path="TemplateContext/TemplateContext.csproj" />
+  <Project Path="TemplateDomain/TemplateDomain.csproj" />
+</Solution>
