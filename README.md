@@ -20,7 +20,7 @@ TemplateAPI/
 │   ├── Controllers/              # ProdutoController
 │   ├── Extensions/               # Configuração de respostas de erro
 │   ├── Middleware/               # Tratamento global de exceções
-│   ├── Responses/                # Modelo e criação de respostas de erro HTTP
+│   ├── Responses/                # Modelos de resposta e criação de erros HTTP
 │   ├── Services/                 # ProdutoService (implementação de IProdutoService)
 │   ├── Program.cs                # Configuração da aplicação e do pipeline HTTP
 │   ├── appsettings*.json         # Configurações e connection string
@@ -106,13 +106,35 @@ Corpo do `POST`:
 
 Um arquivo de exemplo de requisições está em [TemplateAPI.http](./TemplateAPI/TemplateAPI.http).
 
+## Respostas de sucesso
+
+Os endpoints de produtos retornam os dados no campo `data`, com `erro` igual a
+`null` e `status` igual ao status HTTP. Por exemplo, ao criar um produto:
+
+```json
+{
+  "erro": null,
+  "data": {
+    "id": 1,
+    "nome": "Caneta",
+    "valor": 2.50,
+    "quantidade": 100
+  },
+  "status": 201
+}
+```
+
+O `POST` mantém o cabeçalho `Location` com o endereço do produto criado.
+Este formato altera o contrato anterior: os clientes devem acessar o resultado
+pelo campo `data`.
+
 ## Respostas de erro
 
 Os erros de validação são retornados com status HTTP 400 e mensagens agrupadas
 por campo. Erros sem campo específico usam a chave `global`. O campo `data` é
 reservado para dados da resposta e é `null` nos erros; `status` repete o status HTTP.
 `typeError` identifica o tipo de erro e `traceId` identifica o rastreamento da
-requisição. As respostas de sucesso mantêm seu formato original.
+requisição.
 
 ```json
 {
