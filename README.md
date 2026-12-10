@@ -18,6 +18,9 @@ TemplateAPI/
 ├── MIGRATIONS.md                 # Comandos de migrations do EF Core
 ├── TemplateAPI/                  # Projeto Web (Program.cs, controllers, serviços, Dockerfile)
 │   ├── Controllers/              # ProdutoController
+│   ├── Extensions/               # Configuração de respostas de erro
+│   ├── Middleware/               # Tratamento global de exceções
+│   ├── Responses/                # Modelo e criação de respostas de erro HTTP
 │   ├── Services/                 # ProdutoService (implementação de IProdutoService)
 │   ├── Program.cs                # Configuração da aplicação e do pipeline HTTP
 │   ├── appsettings*.json         # Configurações e connection string
@@ -102,6 +105,33 @@ Corpo do `POST`:
 ```
 
 Um arquivo de exemplo de requisições está em [TemplateAPI.http](./TemplateAPI/TemplateAPI.http).
+
+## Respostas de erro
+
+Os erros de validação são retornados com status HTTP 400 e mensagens agrupadas
+por campo. Erros sem campo específico usam a chave `global`. O campo `data` é
+reservado para dados da resposta e é `null` nos erros; `status` repete o status HTTP.
+`typeError` identifica o tipo de erro e `traceId` identifica o rastreamento da
+requisição. As respostas de sucesso mantêm seu formato original.
+
+```json
+{
+  "erro": {
+    "Nome": ["O nome do produto é obrigatório."]
+  },
+  "data": null,
+  "status": 400,
+  "typeError": "VALIDACAO_FALHOU",
+  "traceId": "4bf92f3577b34da6a3ce929d0e0e4736"
+}
+```
+
+O handler global trata `ValidationException` como 400 e registra exceções
+inesperadas com o `traceId`, retornando 500 sem expor detalhes internos. Erros de
+leitura do request e respostas sem corpo, como 404, também usam esse formato.
+Os tipos definidos são `VALIDACAO_FALHOU` (400), `NAO_ENCONTRADO` (404),
+`METODO_NAO_PERMITIDO` (405), `TIPO_CONTEUDO_NAO_SUPORTADO` (415) e
+`ERRO_INTERNO` (500). Outros status usam `ERRO_HTTP_<status>`.
 
 ## Docker
 
